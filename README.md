@@ -1,106 +1,59 @@
-# Hi, I'm Ujjawal Malani (lucian) 👋 
-**Mechatronics & Robotics Engineer | Space Technology Master's Candidate**
+# Ujjawal Malani
 
-📍 Vilnius, Lithuania (Vilnius Tech / FTMC)  
-💼 Laboratory Assistant | Center for Physical Sciences and Technology (FTMC), Lithuania  
-💼 Former Sensor Fusion Intern | Phinorm, Germany  
-📈 Cumulative GPA: **9.24 / 10.0** (Top-Tier Academic Standing)
+Mechatronics and Robotics student at VILNIUS TECH, Vilnius, Lithuania. I work on microfabrication, sensors and precision mechanisms, and I'm heading into space hardware.
 
----
+- Laboratory Research Assistant, Center for Physical Sciences and Technology (FTMC), Vilnius
+- Sensor Fusion Engineering Intern, Phinorm, Germany (summer 2026)
+- BSc Mechatronics and Robotics, VILNIUS TECH, expected June 2027 (weighted average 9.25/10)
 
-## 🛠️ Engineering Exploits & Repositories
-*Click on any repository title below to view the source code, CAD assemblies, or mathematical simulations.*
+## Projects
 
-### 🛰️ Space Systems & Autonomous Robotics
+### Microfabrication and precision mechanics
 
-*   **[Autonomous-Rover-Mechatronics-CAD](https://github.com)**
-    *   **Overview:** Mechanical architecture, payload housing, and locomotion systems engineered for an autonomous planetary exploration rover utilizing Time-of-Flight (ToF) sensors.
-    *   **Core Assets:** High-resolution parametric 3D CAD assemblies (exploded views of structural chassis and suspension tracking) paired with localized terrain navigation workflows.
-*   **[Magnetic-Levitation-Simulink-Control](https://github.com)**
-    *   **Overview:** Closed-loop system dynamics and active stabilization model governing a high-mass 50 kg magnetic levitation platform.
-    *   **Core Assets:** Complete Report on PID controller response parameters against structural damping variables to eliminate transient overshoot. Highly relevant for satellite payload vibration isolation assemblies.
+**[Flexure-based photolithography alignment stage](LINK)** (bachelor's thesis, in progress)
+A 3D-printable, monolithic flexure stage for aligning and exposing successive layers in multilayer photolithography, targeting 5 µm repeatability over a 5 mm travel range. Includes CAD and a vision-based pipeline for measuring misalignment.
 
-### 🛡️ Defense Tech & Advanced Signal Processing
+**[Vision-based positioning repeatability](LINK)**
+MATLAB centroid-tracking method for measuring the micrometre-scale return-to-origin error of probe-based micro-positioning systems at different feed rates.
 
-*   **[Advanced-Signal-Processing-EMD-CEEMDAN](https://github.com)**
-    *   **Overview:** Modern, AI-assisted computational filtering layers designed to optimize signal integrity across high-frequency acoustic tracking arrays.
-    *   **Core Assets:** Well-commented, reproducible MATLAB algorithms utilizing Empirical Mode Decomposition (EMD) and Complete Ensemble EMD with Adaptive Noise (CEEMDAN) frameworks developed during my industrial internship in Germany.
-*   **[Acoustic-Radar-Simulation-Rezow](https://github.com)**
-    *   **Overview:** Comprehensive target tracking array simulation and structural housing enclosure engineered for acoustic target detection.
-    *   **Core Assets:** Mathematical MATLAB signal processing scripts executing Time Delay of Arrival (TDOA) data modeling parameters alongside protective, field-ready CAD architectures.
-*   **[Resilient-Multi-Node-Sensing-Network](https://github.com)**
-    *   **Overview:** Fault-tolerant, decentralized cross-link communication protocol built to link dynamic telemetry nodes under harsh conditions.
-    *   **Core Assets:** Network topology mapping and operational routing logic originally prototyped and presented at the **European Defence Tech Hackathon (EDTH) in Warsaw**.
+### Robotics and control
 
-### 🔬 Micro-Fabrication & Automation
+**[Planetary rover mechanics](LINK)**
+CAD of the chassis, suspension and payload housing for an autonomous rover using time-of-flight sensors for navigation.
 
-*   **[Precision-Photolithography-System](https://github.com/blob/main/thesis_readme)**
-    *   **Overview:** My undergraduate core mechatronics thesis focusing on sub-micron precision manufacturing hardware solutions.
-    *   **Core Assets:** Advanced CAD layouts of an autonomous, 3D-printable monolithic flexure alignment stage achieving a repeatable **5µm resolution** over a **5mm travel envelope**, paired with automated exposure pipelines.
+**[Magnetic levitation control in Simulink](LINK)**
+Closed-loop model and PID tuning for stabilising a 50 kg magnetic levitation platform, with a report on overshoot and damping.
 
----
+### Signal processing and sensing
 
-## 🔬 Peer-Reviewed Publications & Open-Science Pipelines
+**[EMD and CEEMDAN noise separation](LINK)**
+MATLAB study of signal-decomposition methods for separating non-stationary noise from acoustic tracking data, with preliminary calculations from my internship at Phinorm.
 
-My research profile is indexed on **Google Scholar**. Click on the citation headers or structural badges below to jump directly to the verified journal metrics, open-access texts, or repository source code.
+**[Acoustic array simulation](LINK)**
+MATLAB time-difference-of-arrival (TDOA) simulation for acoustic target localisation, with an enclosure design.
 
-📊 **Google Scholar Profile:** [Ujjawal Malani Profile Portal](https://google.com) 
+**[Fault-tolerant multi-node sensing network](LINK)**
+Decentralised communication and routing concept for sensor nodes, developed at the European Defence Tech Hackathon in Warsaw.
 
-### 📚 Featured Publications & Conference Proceedings
+## Publications
 
-#### 🔹 Implementing Sensor Signal Fusion for Accurate Positioning of Micro-Robotic Systems
-*   **Journal:** *Machines* (MDPI), Volume 14, Issue 5, 544 (Published: 2026)
-*   **Authors:** V. Masalskyi, **U. Malani**, S. Petkevičius, J. J. Petronienė, A. Dzedzickis, [et al.]
-*   **Core Focus:** Developing advanced signal processing algorithms and sensor data fusion architectures to track and optimize micro-scale robotics repeatable trajectories.
-*   **Direct Access:** [![Publisher Portal](https://shields.io)](https://mdpi.com) [![Source Code](https://shields.io)](https://github.com)
+- V. Masalskyi, U. Malani, S. Petkevičius, J. J. Petronienė, A. Dzedzickis, et al. "Implementing Sensor Signal Fusion for Accurate Positioning of Micro-Robotic Systems." *Machines* (MDPI), 14(5), 544, 2026. [Paper](LINK)
+- V. Masalskyi, J. J. Petronienė, S. Petkevičius, U. Piliukaitytė, U. Zaimis, U. Malani, et al. "Characterization of k-Carrageenan and Iron (III) Oxide Based Piezoresistive Film by Microrobotic System." 2025 IEEE eStream Conference. [Paper](LINK)
 
-#### 🔹 Characterization of k-Carrageenan and Iron (III) Oxide Based Piezoresistive Film by Microrobotic System
-*   **Conference:** *2025 IEEE Open Conference of Electrical, Electronic and Information Sciences (eStream)*
-*   **Authors:** V. Masalskyi, J. J. Petronienė, S. Petkevičius, U. Piliukaitytė, U. Zaimis, **U. Malani**, [et al.]
-*   **Core Focus:** Electromechanical characterization of smart functional material matrices using micro-robotic probing arrays to determine sub-micron structural displacement profiles.
-*   **Direct Access:** [![IEEE Xplore](https://shields.io)](https://ieee.org) [![Download Report](https://shields.io)](https://google.com)
+## Conference contributions
 
-#### 🔹 Effect of Aging on the Structural Parameters of a Biodegradable Sensor Made from Seaweed
-*   **Conference:** *Open Readings 2025 – The 68th International Conference for Students of Physics and Natural Sciences*
-*   **Authors:** **U. Malani**, Z. Uldis, J. J. Petronienė, A. Dzedzickis, V. Bučinskas
-*   **Core Focus:** Quantitative tracking of time-induced structural decay parameters in κ-Carrageenan biodegradable sensors functionalized with iron-oxide composite matrices.
-*   **Direct Access:** [![Conference Abstract](https://shields.io)](https://openreadings.eu)
+- "Fabrication of graphene field-effect transistor arrays for biosensing." Open Readings 2026 (first author, poster). [Poster](LINK)
+- "Vision-based evaluation of positioning repeatability in probe-based micro-scale systems." Open Readings 2026 (poster). [Poster](LINK)
+- "Development of a low-cost flexure-based alignment mechanism for multilayer photolithography of graphene FET biosensors." FizTech 2026.
+- "Effect of aging on the structural parameters of a biodegradable sensor made from seaweed." Open Readings 2025.
 
----
+## Awards
 
-### 📊 Peer-Reviewed Scientific Presentation Posters
+- Global Nominee, NASA Space Apps Challenge 2025
+- 3rd place, autonomous search-and-rescue robotics competition, IEEE RAS Summer School 2026, Czech Technical University in Prague
+- Best Presentation Award, 13th Young Scientist Conference, 2025
+- Winner and Best Innovation, SportHack 2025 (SmartMove wearable sensor suit)
 
-The full-scale graphic poster presentations I created and defended before international panels are accessible below:
+## Contact
 
-*   **Fabrication of Graphene Field-Effect Transistor (G-FET) Arrays for Biosensing**  
-    *Venues:* **IEEE RAS Summer School on Micro/Nano Robotics** & **Open Readings 2026**.  
-    *   [📄 Download Presentation Poster PDF](https://github.com)
-    *   *Abstract:* Documented a low-cost sub-millimeter fabrication route utilizing microfluidic PDMS channel integration, cleaning workflows, and baseline electrical I-V characterization.
-*   **Vision-Based Evaluation of Positioning Repeatability in Probe-Based Micro-Scale Systems**  
-    *Venue:* **Open Readings 2026 International Conference**.  
-    *   [📄 Download Presentation Poster PDF](https://github.com)
-    *   *Abstract:* Formulated a vision-based centroid tracking algorithm in MATLAB to evaluate Cartesian return-to-origin micrometer-scale positioning errors under variable feed rates.
-*   **Development of Low-Cost Custom Flexure Based Micro-scale Alignment mechanism for Multilayer Photolithography of Graphene FET Based Biosensors**  
-    *Venue:* **FizTech 2026 Conference** (Scheduled: October 27, 2026).  
-
----
-
-### 🛰️ Core Areas of Academic Competence
-*   **Nanotechnology & Microfabrication:** Complete process chain execution for G-FET arrays, biosensing chips, and cleanroom material transfer workflows.
-*   **Sensor Data Fusion:** Advanced algorithmic architecture design (EMD, CEEMDAN, multi-node arrays) to isolate non-stationary noise from acoustic and robotic tracking telemetry.
-*   **Compliant Kinematics:** Engineering zero-backlash, 3D-printable monolithic flexure platforms optimized for high-precision micro-positioning envelopes.
-
----
-
-## 🏆 Selected Honors & Competitive Wins
-*   🏅 **Global Nominee Badge** – NASA Space Apps Challenge 2025 (Recognized among top global teams)
-*   🏅 **3rd Place Podium Finish** – Real-Life Autonomous Post-Disaster Search & Rescue Robotics Competition, Czech Technical University (CTU)
-*   🏅 **Best Presentation Award** – 13th Young Scientist Conference (FTMC), evaluated for *Carrageenan Hydrogel-Based Biodegradable Sensors*
-*   🏅 **Winner / Best Innovation** – SportHack 2025 Hackathon, engineered the *SmartMove* AI-integrated wearable telemetry sensor suit
-
----
-
-## 📬 Connect with Me
-*   **Email:** lucian6940@gmail.com
-*   **LinkedIn:** [://linkedin.com](https://www.://linkedin.com)
-*   **Google Scholar:** [Ujjawal Malani Profile Portal](https://google.com)
+lucian6940@gmail.com · [LinkedIn](https://www.linkedin.com/in/ujjawal-malani-8068a02a8) · [ResearchGate](https://www.researchgate.net/profile/Ujjawal-Malani) · [Google Scholar](LINK)
