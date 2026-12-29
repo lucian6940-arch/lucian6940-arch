@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zenith AI — pipeline dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #0b0e15; --panel: #121722; --panel2: #171d2b; --line: #232b3d; --text: #e6e9f0;
+    --muted: #8b93a7; --accent: #7aa2ff; --ok: #3fb27f; --warn: #f5a524; --bad: #e5484d;
+    --train: #4c8dff; --val: #f5a524; --test: #e5484d;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+  header { display: flex; align-items: center; gap: 24px; padding: 16px 28px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(11,14,21,.92); backdrop-filter: blur(8px); z-index: 5; }
+  .brand { font-weight: 700; letter-spacing: .18em; font-size: 13px; }
+  .brand span { color: var(--muted); font-weight: 500; letter-spacing: .04em; margin-left: 10px; }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .chip { display: flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: #3a4255; }
+  .chip.done { color: var(--text); } .chip.done i { background: var(--ok); }
+  .chip.partial i { background: var(--warn); }
+  .health { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; align-items: start; }
+  @media (max-width: 1100px) { .health { grid-template-columns: 1fr; } }
+  .sched { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--panel2); font-size: 13px; line-height: 1.6; }
+  .sched b { font-weight: 600; } .sched .big { font-size: 18px; font-weight: 600; }
+  .kpi.hot .v { color: var(--bad); } .kpi.warm .v { color: var(--warn); } .kpi.cool .v { color: var(--ok); }
+  .chip.paused { color: var(--text); border-color: var(--warn); } .chip.paused i { background: var(--warn); }
+  .chip.running { color: var(--text); border-color: var(--accent); } .chip.running i { background: var(--accent); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  main { padding: 22px 28px 60px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; max-width: 1600px; margin: 0 auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+  .card h2 { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .card h2 .sub { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+  @media (max-width: 1100px) { .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; } }
+  .big { font-size: 34px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 15px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .muted { color: var(--muted); } .mono { font-family: var(--mono); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .kpi { background: var(--panel2); border-radius: 9px; padding: 12px 14px; }
+  .kpi .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .kpi .l { font-size: 12px; color: var(--muted); }
+  .bar { height: 8px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+  .rows { display: grid; gap: 9px; }
+  .row { display: grid; grid-template-columns: 70px 1fr 92px; align-items: center; gap: 10px; font-size: 13px; }
+  .row .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  button { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 13px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.stop { border-color: #5a2a2e; color: #ff8a8f; }
+  .num { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  input[type=number] { width: 78px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: inherit; font-size: 13px; }
+  select { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: inherit; }
+  pre.log { background: #080a10; border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; height: 250px; overflow: auto; margin: 0; font: 12px/1.5 var(--mono); color: #b9c1d4; white-space: pre-wrap; }
+  .jobline { display: flex; gap: 10px; align-items: center; font-size: 13px; margin-bottom: 10px; min-height: 20px; }
+  svg text { fill: var(--muted); font-size: 11px; font-family: -apple-system, sans-serif; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .legend b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .empty { color: var(--muted); font-size: 13px; padding: 26px 0; text-align: center; }
+  .viewer img { width: 100%; border-radius: 8px; display: block; background: #0f121a; min-height: 120px; }
+  .panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight: 500; }
+  td.r, th.r { text-align: right; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .err { color: #ff8a8f; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ZENITH AI<span>on-board image triage · dev dashboard</span></div>
+  <div class="steps" id="steps"></div>
+</header>
+
+<main>
+  <!-- Controls + log -->
+  <section class="card s5">
+    <h2>Run pipeline</h2>
+    <div class="controls" id="buttons"></div>
+    <div class="controls">
+      <label class="num">Patches <input type="number" id="limit" min="10" step="10" placeholder="config"></label>
+      <label class="num">Epochs <input type="number" id="epochs" min="1" placeholder="config"></label>
+      <button class="stop" id="stop" disabled>Stop</button>
+    </div>
+    <div class="note">Blank = use config.toml. Steps run in the project folder exactly as <span class="mono">make &lt;step&gt;</span> would.</div>
+  </section>
+  <section class="card s7">
+    <h2>Live output <span class="sub" id="jobstate"></span></h2>
+    <pre class="log" id="log">No step started from the dashboard yet.</pre>
+  </section>
+
+  <!-- Mac health -->
+  <section class="card s12">
+    <h2>System health <span class="sub" id="healthsub"></span></h2>
+    <div class="health">
+      <div>
+        <div class="kpis" id="hkpis"></div>
+        <div class="sched" id="hsched"></div>
+      </div>
+      <div>
+        <svg id="hchart" viewBox="0 0 520 170" width="100%"></svg>
+        <div class="note legend"><span><b style="background:var(--bad)"></b>chip (hottest sensor)</span>
+          <span><b style="background:var(--warn)"></b>CPU average</span>
+          <span><b style="background:var(--accent)"></b>battery</span>
+          <span><b style="background:#3a4560"></b>GPU use %</span> · last 30 min</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section class="card s4">
+    <h2>Data on drive <span class="sub" id="disk"></span></h2>
+    <div id="data"></div>
+  </section>
+  <section class="card s8">
+    <h2>Where the patches are <span class="sub legend">
+      <span><b style="background:var(--train)"></b>train</span>
+      <span><b style="background:var(--val)"></b>val</span>
+      <span><b style="background:var(--test)"></b>test</span>
+      <span><b style="background:#2a3245"></b>not downloaded</span></span></h2>
+    <svg id="map" viewBox="0 0 720 330" width="100%"></svg>
+    <div class="note">Each test/val colour region is held out entirely: the model never sees those places during training.</div>
+  </section>
+
+  <!-- Training + evaluation -->
+  <section class="card s6">
+    <h2>Training <span class="sub" id="trainsub"></span></h2>
+    <div id="train"></div>
+  </section>
+  <section class="card s6">
+    <h2>Evaluation on unseen regions <span class="sub" id="evalsub"></span></h2>
+    <div id="eval"></div>
+  </section>
+
+  <!-- Patch viewer -->
+  <section class="card s12 viewer">
+    <h2>Patch viewer <span class="sub" id="patchinfo"></span></h2>
+    <div class="controls">
+      <select id="vsplit"><option value="test">test</option><option value="val">val</option><option value="train">train</option></select>
+      <button id="prev">◀ Prev</button><button id="next">Next ▶</button>
+      <label class="num">Keep threshold <input type="range" id="thr" min="0" max="1" step="0.05" value="0.5"> <span id="thrv" class="mono">0.50</span></label>
+      <span class="legend" style="margin-left:auto">
+        <span><b style="background:rgb(63,178,127)"></b>clear</span><span><b style="background:#f0f0f0"></b>thick cloud</span>
+        <span><b style="background:rgb(130,180,255)"></b>thin cloud</span><span><b style="background:rgb(110,80,170)"></b>shadow</span></span>
+    </div>
+    <img id="patch" alt="">
+    <div class="panels"><div>True colour (B4 B3 B2)</div><div>Human label</div><div>Model prediction</div><div>Downlink: green = sent, dark = dropped</div></div>
+  </section>
+
+  <!-- C++ -->
+  <section class="card s12">
+    <h2>On-board program (C++) <span class="sub" id="cppsub"></span></h2>
+    <div id="cpp"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmtB = b => b == null ? "–" : b >= 1e9 ? (b/1e9).toFixed(1)+" GB" : b >= 1e6 ? (b/1e6).toFixed(1)+" MB" : (b/1e3).toFixed(0)+" KB";
+const pct = (x, d=0) => x == null ? "–" : (100*x).toFixed(d) + "%";
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let S = null, patchIdx = 0;
+
+const STEPS = [
+  ["metadata", "Catalogue"], ["download", "Download"], ["train", "Train"],
+  ["evaluate", "Evaluate"], ["export", "Export"], ["frames", "Frames"], ["run", "Run C++"]];
+const BUTTONS = [...STEPS, ["pipeline", "▶ Full pipeline"], ["cv-compare", "Cross-validate"]];
+
+function stepState(t) {
+  const j = S.job || {};
+  if (t === "train" && S.train && S.train.status === "paused" && j.running) return "paused";
+  if (j.running && j.target === t) return "running";
+  const d = S.data || {};
+  switch (t) {
+    case "metadata": return d.catalogue ? "done" : "";
+    case "download": return !d.downloaded ? "" : d.downloaded >= Math.min(S.config.max_patches, d.total) ? "done" : "partial";
+    case "train": return S.train ? (S.train.status === "done" ? "done" : "partial") : "";
+    case "evaluate": return S.eval ? "done" : "";
+    case "export": return S.model_files["zenith_tiny.int8.onnx"] ? "done" : "";
+    case "frames": return S.frames ? "done" : "";
+    case "run": return S.triage ? "done" : "";
+  }
+}
+
+function renderSteps() {
+  $("steps").innerHTML = STEPS.map(([t, n]) => `<div class="chip ${stepState(t)}"><i></i>${n}</div>`).join("");
+  const busy = !!(S.job && S.job.running);
+  if (!$("buttons").children.length) {       // build once; only toggle state afterwards
+    $("buttons").innerHTML = BUTTONS.map(([t, n]) => `<button data-t="${t}">${n}</button>`).join("");
+    $("buttons").querySelectorAll("button").forEach(b => b.onclick = () => runStep(b.dataset.t));
+  }
+  $("buttons").querySelectorAll("button").forEach(b => b.disabled = busy);
+  $("stop").disabled = !busy;
+  const j = S.job;
+  $("jobstate").innerHTML = !j || !j.target ? "" : j.running
+    ? `<span style="color:var(--accent)">● running ${j.target}</span> · ${Math.round(Date.now()/1000 - j.started)}s`
+    : `${j.target} finished · ${j.exit_code === 0 ? '<span style="color:var(--ok)">ok</span>' : '<span style="color:var(--bad)">exit ' + j.exit_code + '</span>'}`;
+}
+
+async function runStep(t) {
+  const body = { target: t };
+  if ($("limit").value) body.limit = +$("limit").value;
+  if ($("epochs").value) body.epochs = +$("epochs").value;
+  const r = await fetch("/api/run", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) alert(j.error);
+  poll();
+}
+$("stop").onclick = () => fetch("/api/stop", { method: "POST" }).then(poll);
+
+function bars(rows) {
+  return `<div class="rows">` + rows.map(([label, have, total, color]) =>
+    `<div class="row"><span>${label}</span><div class="bar"><div style="width:${total ? 100*have/total : 0}%;background:${color || "var(--accent)"}"></div></div>
+     <span class="n">${have.toLocaleString()} / ${total.toLocaleString()}</span></div>`).join("") + `</div>`;
+}
+
+function renderData() {
+  const d = S.data;
+  $("disk").textContent = `${fmtB(S.disk.free)} free of ${fmtB(S.disk.total)}`;
+  if (!d.catalogue) { $("data").innerHTML = `<div class="empty">Run <b>Catalogue</b> first.</div>`; return; }
+  const dl = S.download;
+  const live = dl && dl.status !== "done" && S.job.running && S.job.target === "download"
+    ? `<div class="note" style="margin:-4px 0 12px">Downloading ${dl.done} / ${dl.total} · ${fmtB(dl.bytes)} this run${dl.failed ? ` · <span class="err">${dl.failed} failed</span>` : ""}</div>` : "";
+  const zones = {AF: "Africa", AS: "Asia", EU: "Europe", NA: "N. America", SA: "S. America", OC: "Oceania", AN: "Antarctica"};
+  $("data").innerHTML = `
+    <div class="big">${d.downloaded.toLocaleString()}<small>of ${d.total.toLocaleString()} patches · ${d.countries} countries</small></div>
+    <div class="note" style="margin:2px 0 14px">Split: <b>${d.split_method === "geo" ? "by location" : "official"}</b> · target ${S.config.max_patches.toLocaleString()}</div>
+    ${live}
+    ${bars([["train", d.by_split.train.have, d.by_split.train.total, "var(--train)"],
+            ["val", d.by_split.val.have, d.by_split.val.total, "var(--val)"],
+            ["test", d.by_split.test.have, d.by_split.test.total, "var(--test)"]])}
+    <div style="height:16px"></div>
+    ${bars(Object.entries(d.by_zone).map(([z, v]) => [zones[z] || z, v.have, v.total, "#55607a"]))}`;
+}
+
+async function renderMap() {
+  const pts = await (await fetch("/api/points")).json();
+  const W = 720, H = 330, x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 165 * H;
+  const col = ["var(--train)", "var(--val)", "var(--test)"];
+  let g = "";
+  for (let lon = -180; lon <= 180; lon += 30) g += `<line x1="${x(lon)}" y1="0" x2="${x(lon)}" y2="${H}" stroke="#1b2232"/>`;
+  for (let lat = -60; lat <= 90; lat += 30) g += `<line x1="0" y1="${y(lat)}" x2="${W}" y2="${y(lat)}" stroke="#1b2232"/>`;
+  const off = pts.filter(p => !p[3]).map(p => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="1.3" fill="#2a3245"/>`).join("");
+  const on = pts.filter(p => p[3]).map(p => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3" fill="${col[p[2]]}" stroke="#0b0e15" stroke-width=".8"/>`).join("");
+  $("map").innerHTML = g + off + on;
+}
+
+function lineChart(series, opts) {
+  // series: [{values:[...], color, label, axis:'left'|'right'}]
+  const W = 560, H = 190, L = 40, R = 40, T = 10, B = 24;
+  const n = Math.max(...series.map(s => s.values.length));
+  if (n === 0) return "";
+  const X = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1));
+  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  for (let k = 0; k <= 4; k++) { const yy = T + k * (H - T - B) / 4; out += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#1e2534"/>`; }
+  series.forEach(s => {
+    const max = s.max ?? (Math.max(...s.values) * 1.1 || 1), min = s.min ?? 0;
+    const Y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
+    out += `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.values.map((v, i) => X(i)+","+Y(v)).join(" ")}"/>`;
+    out += s.values.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="2.5" fill="${s.color}"/>`).join("");
+    const ax = s.axis === "right" ? W - R + 6 : 4, anchor = "start";
+    out += `<text x="${ax}" y="${T + 8}" fill="${s.color}" style="fill:${s.color}">${max.toFixed(2)}</text><text x="${ax}" y="${H - B}" text-anchor="${anchor}">${min.toFixed(2)}</text>`;
+  });
+  out += `<text x="${L}" y="${H - 6}">epoch 1</text><text x="${W - R}" y="${H - 6}" text-anchor="end">epoch ${n}</text></svg>`;
+  return out;
+}
+
+function renderTrain() {
+  const t = S.train;
+  if (!t) { $("train").innerHTML = `<div class="empty">Not trained yet.</div>`; $("trainsub").textContent = ""; return; }
+  $("trainsub").textContent = `${t.run ? t.run + " · " : ""}${t.parameters.toLocaleString()} parameters · ${t.device} · ${t.train_patches} train / ${t.val_patches} val patches${t.hard_mining ? " · hard mining" : ""}`;
+  const paused = t.status === "paused";
+  const resumeAt = paused && t.resume_at ? new Date(t.resume_at * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "";
+  const h = t.history, last = h[h.length - 1];
+  const done = (t.epoch - 1 + t.batch / Math.max(t.batches, 1)) / t.epochs;
+  $("train").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><div class="v">${t.epoch} / ${t.epochs}</div><div class="l">epoch</div></div>
+      <div class="kpi"><div class="v">${last ? last.loss.toFixed(3) : (t.running_loss ?? 0).toFixed(3)}</div><div class="l">training loss</div></div>
+      <div class="kpi"><div class="v">${last ? pct(last.val_acc, 1) : "–"}</div><div class="l">val pixel accuracy</div></div>
+      <div class="kpi"><div class="v">${t.best_val_miou != null ? t.best_val_miou.toFixed(3) : "–"}</div><div class="l">best val mIoU</div></div>
+    </div>
+    <div style="margin:14px 0 6px" class="bar"><div style="width:${100 * Math.min(1, t.status === "done" ? 1 : done)}%"></div></div>
+    <div class="note" style="margin:0 0 8px">${t.status === "done" ? "Finished"
+      : paused ? `<span style="color:var(--warn)">❄ Paused to cool the Mac — resumes around ${resumeAt}</span>${t.reason ? " · " + esc(t.reason) : ""}`
+      : `Batch ${t.batch} / ${t.batches}`}</div>
+    ${lineChart([{values: h.map(e => e.loss), color: "#7aa2ff", axis: "left"},
+                 {values: h.map(e => e.val_miou), color: "#3fb27f", axis: "right", min: 0, max: 1}])}
+    <div class="legend"><span><b style="background:#7aa2ff"></b>training loss (left)</span><span><b style="background:#3fb27f"></b>val mIoU (right, 0–1)</span></div>`;
+}
+
+function curveChart(e) {
+  const W = 330, H = 250, L = 36, B = 30, T = 8, R = 8;
+  const X = v => L + v * (W - L - R), Y = v => T + (1 - v) * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  for (let k = 0; k <= 4; k++) { s += `<line x1="${X(k/4)}" x2="${X(k/4)}" y1="${T}" y2="${H-B}" stroke="#1e2534"/><line x1="${L}" x2="${W-R}" y1="${Y(k/4)}" y2="${Y(k/4)}" stroke="#1e2534"/>`;
+    s += `<text x="${X(k/4)}" y="${H-B+14}" text-anchor="middle">${k*25}%</text><text x="${L-5}" y="${Y(k/4)+4}" text-anchor="end">${k*25}%</text>`; }
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="#3a4255" stroke-dasharray="3 4"/>`;
+  const c = [...e.tile_curve].sort((a, b) => a.tiles_sent - b.tiles_sent);
+  s += `<polyline fill="none" stroke="#3fb27f" stroke-width="2.2" points="${c.map(p => X(p.tiles_sent)+","+Y(p.clear_pixels_kept)).join(" ")}"/>`;
+  s += c.map(p => `<circle cx="${X(p.tiles_sent)}" cy="${Y(p.clear_pixels_kept)}" r="2.4" fill="#3fb27f"><title>threshold ${p.threshold}: send ${pct(p.tiles_sent)} keep ${pct(p.clear_pixels_kept)}</title></circle>`).join("");
+  const cs = e.cloudscout_70pct_rule;
+  s += `<rect x="${X(cs.images_sent)-5}" y="${Y(cs.clear_pixels_kept)-5}" width="10" height="10" fill="#f5a524"><title>whole-image 70% rule</title></rect>`;
+  s += `<text x="${W/2}" y="${H-2}" text-anchor="middle">share of data sent to Earth</text></svg>`;
+  return s;
+}
+
+function renderEval() {
+  const e = S.eval;
+  if (!e) { $("eval").innerHTML = `<div class="empty">Run <b>Evaluate</b> after training.</div>`; $("evalsub").textContent = ""; return; }
+  $("evalsub").textContent = `${e.test_patches} test patches · ${e.test_tiles} tiles · split: ${e.split_method}`;
+  const mid = e.tile_curve.find(p => p.threshold === 0.5) || e.tile_curve[10];
+  const cls = {clear: "rgb(63,178,127)", thick: "#f0f0f0", thin: "rgb(130,180,255)", shadow: "rgb(110,80,170)"};
+  const zones = Object.entries(e.per_continent_accuracy);
+  $("eval").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><div class="v">${pct(e.pixel_accuracy, 1)}</div><div class="l">pixel accuracy</div></div>
+      <div class="kpi"><div class="v">${e.mIoU.toFixed(3)}</div><div class="l">mIoU (4 classes)</div></div>
+      <div class="kpi"><div class="v">${pct(mid.tiles_sent)}</div><div class="l">tiles sent @ 0.5</div></div>
+      <div class="kpi"><div class="v">${pct(mid.clear_pixels_kept)}</div><div class="l">clear pixels kept @ 0.5</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start">
+      <div>${curveChart(e)}
+        <div class="legend"><span><b style="background:#3fb27f"></b>Zenith tiles</span><span><b style="background:#f5a524"></b>whole-image 70% rule</span></div></div>
+      <div>
+        <div class="muted" style="font-size:12px;margin-bottom:8px">IoU per class</div>
+        <div class="rows">${Object.entries(e.iou_per_class).map(([k, v]) =>
+          `<div class="row"><span>${k}</span><div class="bar"><div style="width:${100*v}%;background:${cls[k]}"></div></div><span class="n">${v.toFixed(3)}</span></div>`).join("")}</div>
+        <div class="muted" style="font-size:12px;margin:16px 0 8px">Accuracy per continent</div>
+        <div class="rows">${zones.map(([k, v]) =>
+          `<div class="row"><span>${k}</span><div class="bar"><div style="width:${100*v}%;background:#55607a"></div></div><span class="n">${pct(v, 1)}</span></div>`).join("")}</div>
+      </div>
+    </div>`;
+}
+
+function renderCpp() {
+  const c = S.triage, x = S.export;
+  if (!c) { $("cpp").innerHTML = `<div class="empty">Run <b>Export</b>, <b>Frames</b>, then <b>Run C++</b>.</div>`; $("cppsub").textContent = ""; return; }
+  $("cppsub").textContent = `${c.model} · ${c.threads} thread${c.threads > 1 ? "s" : ""}${c.coreml ? " · CoreML" : ""} · threshold ${c.threshold.toFixed(2)} · ${c.frames} frames`;
+  $("cpp").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><div class="v">${c.median_infer_ms.toFixed(1)} ms</div><div class="l">inference / frame (median)</div></div>
+      <div class="kpi"><div class="v">${c.median_preprocess_ms.toFixed(2)} ms</div><div class="l">preprocess / frame</div></div>
+      <div class="kpi"><div class="v">${fmtB(c.model_bytes)}</div><div class="l">model size</div></div>
+      <div class="kpi"><div class="v">${fmtB(c.peak_memory_bytes)}</div><div class="l">peak memory</div></div>
+      <div class="kpi"><div class="v">${c.tiles_kept} / ${c.tiles_total}</div><div class="l">tiles kept</div></div>
+      <div class="kpi"><div class="v">${pct(c.bytes_out / c.bytes_in, 1)}</div><div class="l">downlink vs raw (${fmtB(c.bytes_out)} of ${fmtB(c.bytes_in)})</div></div>
+    </div>
+    <table style="margin-top:14px"><tr><th>frame</th><th class="r">kept tiles</th><th class="r">inference</th><th class="r">sent</th></tr>
+    ${c.per_frame.map(f => `<tr><td class="mono">${esc(f.frame)}</td><td class="r">${f.kept} / ${f.tiles}</td><td class="r">${f.infer_ms.toFixed(1)} ms</td><td class="r">${pct(f.bytes_out / f.bytes_in, 1)}</td></tr>`).join("")}</table>
+    <div class="note">Mac timings are far faster than flight hardware; model size, memory and int8 accuracy are the numbers that carry over.</div>`;
+}
+
+async function loadPatch() {
+  const t = +$("thr").value;
+  $("thrv").textContent = t.toFixed(2);
+  const r = await fetch(`/api/patch?split=${$("vsplit").value}&i=${patchIdx}&t=${t}`);
+  if (!r.ok) { const j = await r.json().catch(() => ({})); $("patchinfo").innerHTML = `<span class="err">${esc(j.error || "no patches")}</span>`; $("patch").removeAttribute("src"); return; }
+  const info = JSON.parse(r.headers.get("X-Patch-Info"));
+  $("patch").src = URL.createObjectURL(await r.blob());
+  const lp = info.label_pct;
+  $("patchinfo").textContent = `${info.index + 1} / ${info.count} · ${info.country} (${info.continent}) · label: ${lp.clear}% clear, ${lp.thick}% thick, ${lp.thin}% thin, ${lp.shadow}% shadow`
+    + (info.tiles ? ` · sending ${info.kept_tiles} / ${info.tiles} tiles` : " · train a model to see predictions");
+}
+$("prev").onclick = () => { patchIdx = Math.max(0, patchIdx - 1); loadPatch(); };
+$("next").onclick = () => { patchIdx++; loadPatch(); };
+$("vsplit").onchange = () => { patchIdx = 0; loadPatch(); };
+$("thr").oninput = () => { $("thrv").textContent = (+$("thr").value).toFixed(2); };
+$("thr").onchange = loadPatch;
+
+// ---------------------------------------------------------------- system health
+const hm = t => new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+const mins = s => s >= 60 ? `${Math.round(s / 60)} min` : `${Math.round(s)} s`;
+const tempClass = c => c == null ? "" : c >= 85 ? "hot" : c >= 70 ? "warm" : "cool";
+function kpi(label, value, cls = "", sub = "") {
+  return `<div class="kpi ${cls}"><div class="l">${label}</div><div class="v">${value}</div>${sub ? `<div class="l">${sub}</div>` : ""}</div>`;
+}
+function scheduleText(H) {
+  const sc = H.schedule || {}, t = S && S.train, now = H.server_time, running = S && S.job && S.job.running;
+  const plan = `Work <b>${sc.work_minutes ?? "?"} min</b> → cool <b>${sc.pause_minutes ?? "?"} min</b>`
+    + (sc.wait_for_cool ? ", then wait until macOS reports no heat warning" : "");
+  if (!sc.enabled) return `<div class="big">Cooling schedule off</div>Training runs without pauses. Turn on in config.toml → [schedule].`;
+  if (t && t.status === "paused" && t.resume_at) {
+    const left = Math.max(0, t.resume_at - now);
+    return `<div class="big" style="color:var(--warn)">❄ Cooling down · resumes ${hm(t.resume_at)} (in ${mins(left)})</div>${t.reason ? esc(t.reason) + "<br>" : ""}${plan}`;
+  }
+  if (running && t && t.status !== "done" && t.cycle_started && t.work_s) {
+    const next = t.cycle_started + t.work_s, left = next - now;
+    const when = left > 0 ? `around ${hm(next)} (in ${mins(left)})` : "at the end of the current epoch";
+    const prog = Math.min(100, 100 * (now - t.cycle_started) / t.work_s);
+    return `<div class="big">Next cool-down ${when}</div>
+      <div class="bar" style="margin:6px 0 8px"><div style="width:${prog}%;background:var(--warn)"></div></div>
+      ${plan}. Pauses happen between epochs, so the time is approximate.`;
+  }
+  return `<div class="big">Idle</div>${plan}. The clock starts when a training run starts.`;
+}
+function chart(hist) {
+  const W = 520, Hh = 170, L = 34, R = 34, T = 8, B = 22, el = $("hchart");
+  if (hist.length < 2) { el.innerHTML = `<text x="${W / 2}" y="${Hh / 2}" fill="var(--muted)" text-anchor="middle" font-size="12">collecting readings…</text>`; return; }
+  const t1 = hist[hist.length - 1].t, t0 = t1 - 1800;
+  const temps = hist.flatMap(h => [h.chip, h.cpu, h.batt]).filter(v => v != null);
+  const lo = Math.min(25, Math.floor(Math.min(...temps) / 5) * 5), hi = Math.max(60, Math.ceil(Math.max(...temps) / 5) * 5 + 5);
+  const x = t => L + (W - L - R) * (t - t0) / 1800, y = v => T + (Hh - T - B) * (1 - (v - lo) / (hi - lo));
+  const yg = v => T + (Hh - T - B) * (1 - v / 100);
+  const line = (k, col, sc = y) => { const pts = hist.filter(h => h[k] != null && h.t >= t0).map(h => `${x(h.t).toFixed(1)},${sc(h[k]).toFixed(1)}`);
+    return pts.length > 1 ? `<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>` : ""; };
+  let g = "";
+  for (let v = lo; v <= hi; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#232a3a"/><text x="${L - 6}" y="${y(v) + 4}" fill="var(--muted)" font-size="10" text-anchor="end">${v}°</text>`;
+  for (const v of [0, 50, 100]) g += `<text x="${W - R + 6}" y="${yg(v) + 4}" fill="#5a6580" font-size="10">${v}%</text>`;
+  for (let m = 30; m >= 0; m -= 10) g += `<text x="${x(t1 - m * 60)}" y="${Hh - 6}" fill="var(--muted)" font-size="10" text-anchor="middle">${m ? "-" + m + "m" : "now"}</text>`;
+  el.innerHTML = g + line("gpu", "#3a4560", yg) + line("batt", "var(--accent)") + line("cpu", "var(--warn)") + line("chip", "var(--bad)");
+}
+async function pollHealth() {
+  try {
+    const H = await (await fetch("/api/health")).json(), n = H.now, b = n.battery || {};
+    const fmt = (v, u) => v == null ? "–" : `${v}${u}`;
+    $("hkpis").innerHTML =
+      kpi("Chip (hottest)", fmt(n.chip_max_c, "°C"), tempClass(n.chip_max_c), `${n.sensors} sensors`) +
+      kpi("CPU average", fmt(n.cpu_avg_c, "°C"), tempClass(n.cpu_avg_c)) +
+      kpi("Battery", fmt(b.temp_c, "°C"), b.temp_c >= 40 ? "hot" : b.temp_c >= 35 ? "warm" : "cool",
+          `${fmt(b.percent, "%")} · ${b.plugged_in ? (b.charging ? "charging" : "plugged in") : "on battery"}`) +
+      kpi("GPU use", fmt(n.gpu_util_pct, "%")) +
+      kpi("CPU load", n.load_1m.toFixed(1), n.load_1m > n.cores ? "warm" : "", `of ${n.cores} cores`) +
+      kpi("Memory", fmt(n.memory_pct, "%"), n.memory_pct > 85 ? "warm" : "") +
+      kpi("macOS heat state", n.thermal_warning ? "Throttling" : "Normal", n.thermal_warning ? "hot" : "cool", n.thermal_warning ? esc(n.thermal_warning) : "no warning");
+    $("hsched").innerHTML = scheduleText(H);
+    $("healthsub").textContent = `updated ${new Date(n.time * 1000).toLocaleTimeString()}`;
+    chart(H.history);
+  } catch (e) { $("healthsub").innerHTML = `<span class="err">health readings unavailable</span>`; }
+}
+pollHealth(); setInterval(pollHealth, 5000);
+
+let lastLog = "", wasRunning = false, lastPoints = 0;
+async function poll() {
+  try {
+    S = await (await fetch("/api/status")).json();
+    renderSteps(); renderData(); renderTrain(); renderEval(); renderCpp();
+    const running = S.job && S.job.running;
+    if (running || wasRunning) {
+      const txt = await (await fetch("/api/log")).text();
+      if (txt !== lastLog) { const el = $("log"); const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 20;
+        el.textContent = txt || "…"; lastLog = txt; if (atEnd) el.scrollTop = el.scrollHeight; }
+    }
+    if ((wasRunning && !running) || Date.now() - lastPoints > 20000) { lastPoints = Date.now(); renderMap(); if (wasRunning && !running) loadPatch(); }
+    wasRunning = running;
+  } catch (e) { $("jobstate").innerHTML = `<span class="err">dashboard server not reachable</span>`; }
+}
+fetch("/api/log").then(r => r.text()).then(t => { if (t) { $("log").textContent = t; lastLog = t; } });
+poll(); loadPatch();
+setInterval(poll, 2000);
+</script>
+</body>
+</html>

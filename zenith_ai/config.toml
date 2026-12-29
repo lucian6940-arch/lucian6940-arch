@@ -1,0 +1,53 @@
+# Zenith AI — single place for all settings.
+# Paths are relative to this folder unless absolute.
+
+[paths]
+data_root = "data"        # images live here (not in the repository)
+models = "models"
+results = "results"
+
+[dataset]
+name = "tacofoundation:cloudsen12-l1c"   # Sentinel-2 Level-1C (top of atmosphere)
+label_type = "high"                      # human-labelled patches only
+patch_size = 509                         # 509x509 px patches (padded to 512)
+max_patches = 300                        # start small; 10000 = full hand-labelled set (~15.5 GB)
+
+[split]
+method = "geo"            # "geo" = split by location (ours), "official" = dataset's own split
+block_deg = 5.0           # world cut into 5x5 degree blocks; a block is all-train, all-val or all-test
+val_fraction = 0.10
+test_fraction = 0.15
+seed = 42
+cv_folds = 5              # cross-validation: the non-test regions are cut into 5 groups of blocks
+
+[model]
+# Sentinel-2 band names: B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12
+bands = ["B02", "B03", "B04", "B08", "B10", "B11"]   # blue, green, red, NIR, cirrus, SWIR1
+classes = ["clear", "thick_cloud", "thin_cloud", "cloud_shadow"]
+width = 16                # network width multiplier (bigger = more accurate, slower)
+input_size = 512
+stride = 8                # model outputs one class-probability cell per 8x8 pixels
+tile = 64                 # keep/drop decision granularity in pixels
+
+[train]
+epochs = 20
+batch_size = 8
+lr = 0.002
+num_workers = 4
+# Hard-example mining: patches the model gets wrong are shown more often in the next epoch.
+# Training data only; validation and test are never touched.
+hard_mining = true
+hard_floor = 0.5          # easiest patches are still shown at least half as often as average
+hard_max = 4.0            # hardest patches at most 4x as often as average
+
+[schedule]
+# Work/cool cycles for long runs on the fanless MacBook Air.
+enabled = true
+work_minutes = 20         # train this long, then pause at the end of the current epoch
+pause_minutes = 10        # cool-down length
+wait_for_cool = true      # after the pause, also wait until macOS reports no heat warning
+max_cool_wait_minutes = 30
+notify = true             # macOS notification when pausing and resuming
+
+[decide]
+keep_threshold = 0.5      # keep a tile if its priority score >= this

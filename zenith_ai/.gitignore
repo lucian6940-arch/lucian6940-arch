@@ -1,0 +1,9 @@
+data/
+results/downlink/
+models/*.pt
+._*
+.DS_Store
+__pycache__/
+models/cv/
+results/*.log
+results/cv/

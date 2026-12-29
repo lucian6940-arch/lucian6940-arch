@@ -27,6 +27,11 @@ C++/Qt 6 simulator and live dashboard that build 2D and 3D maps from simulated u
 **[Magnetic levitation control in Simulink](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/simulink%20models)**
 Closed-loop model and PID tuning for stabilising a 50 kg magnetic levitation platform, with a report on overshoot and damping.
 
+### Space and on-board AI
+
+**[Zenith AI: on-board satellite image triage](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/zenith_ai)** (prototype)
+A small neural network and C++ program that find cloud in Sentinel-2 images and choose which tiles to send to Earth. On unseen regions it delivers 89% of the clear pixels while sending 55% of the data.
+
 ### Signal processing and sensing
 
 **[EMD and CEEMDAN noise separation](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/signal_and_data_analysis)**

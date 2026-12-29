@@ -1,0 +1,13 @@
+tacoreader<1.0
+rasterio
+numpy
+pandas
+pyarrow
+requests
+aiohttp
+pydantic
+torch
+onnx
+onnxscript
+onnxruntime
+matplotlib

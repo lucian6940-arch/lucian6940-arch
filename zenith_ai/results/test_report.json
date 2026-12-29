@@ -1,0 +1,375 @@
+{
+  "split_method": "geo",
+  "test_patches": 771,
+  "test_tiles": 49344,
+  "pixel_accuracy": 0.8592972623763319,
+  "mIoU": 0.6390836133859129,
+  "iou_per_class": {
+    "clear": 0.8456629077118833,
+    "thick": 0.7975142032117569,
+    "thin": 0.4267059132600863,
+    "shadow": 0.48645142935992525
+  },
+  "thin_called_clear": 0.27727707182243994,
+  "confusion_row_normalised": [
+    [
+      0.9358,
+      0.0154,
+      0.023,
+      0.0258
+    ],
+    [
+      0.0429,
+      0.8994,
+      0.0307,
+      0.027
+    ],
+    [
+      0.2773,
+      0.1648,
+      0.53,
+      0.0279
+    ],
+    [
+      0.2339,
+      0.1032,
+      0.0388,
+      0.6241
+    ]
+  ],
+  "send_everything": {
+    "sent": 1.0,
+    "clear_pixels_kept": 1.0,
+    "sent_pixels_that_are_clear": 0.5517351410879113
+  },
+  "cloudscout_70pct_rule": {
+    "images_sent": 0.8223086900129701,
+    "clear_pixels_kept": 0.9774697907116235,
+    "sent_pixels_that_are_clear": 0.6558418261139163
+  },
+  "matched_to_rule": {
+    "threshold": 0.15,
+    "tiles_sent": 0.7151832036316472,
+    "clear_pixels_kept": 0.9844625475779648,
+    "sent_pixels_that_are_clear": 0.7594875468208551
+  },
+  "tile_curve": [
+    {
+      "threshold": 0.0,
+      "tiles_sent": 1.0,
+      "clear_pixels_kept": 1.0,
+      "sent_pixels_that_are_clear": 0.5517351410879113
+    },
+    {
+      "threshold": 0.05,
+      "tiles_sent": 0.8022657263294423,
+      "clear_pixels_kept": 0.9975531325930399,
+      "sent_pixels_that_are_clear": 0.6860928051129372
+    },
+    {
+      "threshold": 0.1,
+      "tiles_sent": 0.7516820687418937,
+      "clear_pixels_kept": 0.9918793407797004,
+      "sent_pixels_that_are_clear": 0.7280880709951641
+    },
+    {
+      "threshold": 0.15,
+      "tiles_sent": 0.7151832036316472,
+      "clear_pixels_kept": 0.9844625475779648,
+      "sent_pixels_that_are_clear": 0.7594875468208551
+    },
+    {
+      "threshold": 0.2,
+      "tiles_sent": 0.6861624513618677,
+      "clear_pixels_kept": 0.9763120090079026,
+      "sent_pixels_that_are_clear": 0.7850365152159349
+    },
+    {
+      "threshold": 0.25,
+      "tiles_sent": 0.6617825875486382,
+      "clear_pixels_kept": 0.966458002704748,
+      "sent_pixels_that_are_clear": 0.8057320797306644
+    },
+    {
+      "threshold": 0.3,
+      "tiles_sent": 0.6393077172503242,
+      "clear_pixels_kept": 0.9552271418097259,
+      "sent_pixels_that_are_clear": 0.8243864007212124
+    },
+    {
+      "threshold": 0.35,
+      "tiles_sent": 0.6165896562905318,
+      "clear_pixels_kept": 0.9419272470951905,
+      "sent_pixels_that_are_clear": 0.8428903646662206
+    },
+    {
+      "threshold": 0.4,
+      "tiles_sent": 0.5950064850843061,
+      "clear_pixels_kept": 0.9267723646774185,
+      "sent_pixels_that_are_clear": 0.8594177123669402
+    },
+    {
+      "threshold": 0.45,
+      "tiles_sent": 0.5733422503242542,
+      "clear_pixels_kept": 0.9095854324151202,
+      "sent_pixels_that_are_clear": 0.8753606337819857
+    },
+    {
+      "threshold": 0.5,
+      "tiles_sent": 0.5512726977950714,
+      "clear_pixels_kept": 0.8896272244883274,
+      "sent_pixels_that_are_clear": 0.8904186483394744
+    },
+    {
+      "threshold": 0.55,
+      "tiles_sent": 0.5285749027237354,
+      "clear_pixels_kept": 0.8667448054460083,
+      "sent_pixels_that_are_clear": 0.9048040904436443
+    },
+    {
+      "threshold": 0.6,
+      "tiles_sent": 0.5038707846952011,
+      "clear_pixels_kept": 0.8400744325180602,
+      "sent_pixels_that_are_clear": 0.9199751656577558
+    },
+    {
+      "threshold": 0.65,
+      "tiles_sent": 0.4777075226977951,
+      "clear_pixels_kept": 0.8072075016494662,
+      "sent_pixels_that_are_clear": 0.9324368903690576
+    },
+    {
+      "threshold": 0.7,
+      "tiles_sent": 0.44834225032425423,
+      "clear_pixels_kept": 0.7674070463455209,
+      "sent_pixels_that_are_clear": 0.9444787954943716
+    },
+    {
+      "threshold": 0.75,
+      "tiles_sent": 0.4129174773022049,
+      "clear_pixels_kept": 0.7153683795815249,
+      "sent_pixels_that_are_clear": 0.9559529874972992
+    },
+    {
+      "threshold": 0.8,
+      "tiles_sent": 0.37400697146562906,
+      "clear_pixels_kept": 0.654618979538997,
+      "sent_pixels_that_are_clear": 0.9657762384779807
+    },
+    {
+      "threshold": 0.85,
+      "tiles_sent": 0.3304353112840467,
+      "clear_pixels_kept": 0.5832378934758988,
+      "sent_pixels_that_are_clear": 0.9738931505731452
+    },
+    {
+      "threshold": 0.9,
+      "tiles_sent": 0.2694147211413748,
+      "clear_pixels_kept": 0.47946568681514484,
+      "sent_pixels_that_are_clear": 0.9817431200654586
+    },
+    {
+      "threshold": 0.95,
+      "tiles_sent": 0.16871352140077822,
+      "clear_pixels_kept": 0.30318004567557205,
+      "sent_pixels_that_are_clear": 0.9902654571676055
+    },
+    {
+      "threshold": 1.0,
+      "tiles_sent": 0.0,
+      "clear_pixels_kept": 0.0,
+      "sent_pixels_that_are_clear": 0.0
+    }
+  ],
+  "per_continent_accuracy": {
+    "AF": 0.8686026129528355,
+    "AN": 0.795556216009665,
+    "AS": 0.8552759269272637,
+    "EU": 0.8414839374558536,
+    "NA": 0.8747934188207418,
+    "OC": 0.8058296909544203,
+    "SA": 0.8694828436488381
+  },
+  "hard_thin_cloud": {
+    "patches": 108,
+    "pixel_accuracy": 0.645183502599716,
+    "mIoU": 0.4131188033884111,
+    "iou_per_class": {
+      "clear": 0.4897252950983462,
+      "thick": 0.4659765862961255,
+      "thin": 0.499634175964589,
+      "shadow": 0.19713915619458355
+    },
+    "thin_called_clear": 0.26673446390329,
+    "confusion_row_normalised": [
+      [
+        0.7955,
+        0.0115,
+        0.1619,
+        0.0312
+      ],
+      [
+        0.0338,
+        0.7514,
+        0.2044,
+        0.0104
+      ],
+      [
+        0.2667,
+        0.1356,
+        0.5738,
+        0.024
+      ],
+      [
+        0.3105,
+        0.1263,
+        0.2614,
+        0.3019
+      ]
+    ],
+    "send_everything": {
+      "sent": 1.0,
+      "clear_pixels_kept": 1.0,
+      "sent_pixels_that_are_clear": 0.2657838882648884
+    },
+    "cloudscout_70pct_rule": {
+      "images_sent": 0.6574074074074074,
+      "clear_pixels_kept": 0.8809230866046187,
+      "sent_pixels_that_are_clear": 0.35614926236294253
+    },
+    "matched_to_rule": {
+      "threshold": 0.25,
+      "tiles_sent": 0.5248842592592593,
+      "clear_pixels_kept": 0.9028800166522519,
+      "sent_pixels_that_are_clear": 0.4570863850270219
+    },
+    "tile_curve": [
+      {
+        "threshold": 0.0,
+        "tiles_sent": 1.0,
+        "clear_pixels_kept": 1.0,
+        "sent_pixels_that_are_clear": 0.2657838882648884
+      },
+      {
+        "threshold": 0.05,
+        "tiles_sent": 0.8006365740740741,
+        "clear_pixels_kept": 0.9949782380454473,
+        "sent_pixels_that_are_clear": 0.33036999142719614
+      },
+      {
+        "threshold": 0.1,
+        "tiles_sent": 0.7047164351851852,
+        "clear_pixels_kept": 0.9739727884131307,
+        "sent_pixels_that_are_clear": 0.36740898789751647
+      },
+      {
+        "threshold": 0.15,
+        "tiles_sent": 0.6335358796296297,
+        "clear_pixels_kept": 0.9555802793447532,
+        "sent_pixels_that_are_clear": 0.4009324054037403
+      },
+      {
+        "threshold": 0.2,
+        "tiles_sent": 0.5703125,
+        "clear_pixels_kept": 0.9278902629506758,
+        "sent_pixels_that_are_clear": 0.43242810342383625
+      },
+      {
+        "threshold": 0.25,
+        "tiles_sent": 0.5248842592592593,
+        "clear_pixels_kept": 0.9028800166522519,
+        "sent_pixels_that_are_clear": 0.4570863850270219
+      },
+      {
+        "threshold": 0.3,
+        "tiles_sent": 0.4816261574074074,
+        "clear_pixels_kept": 0.8718682901536569,
+        "sent_pixels_that_are_clear": 0.48099934281093093
+      },
+      {
+        "threshold": 0.35,
+        "tiles_sent": 0.4383680555555556,
+        "clear_pixels_kept": 0.836096472261307,
+        "sent_pixels_that_are_clear": 0.5069243719402085
+      },
+      {
+        "threshold": 0.4,
+        "tiles_sent": 0.4036458333333333,
+        "clear_pixels_kept": 0.802661267593513,
+        "sent_pixels_that_are_clear": 0.5285231738004041
+      },
+      {
+        "threshold": 0.45,
+        "tiles_sent": 0.3699363425925926,
+        "clear_pixels_kept": 0.7747055466628802,
+        "sent_pixels_that_are_clear": 0.5566014604260555
+      },
+      {
+        "threshold": 0.5,
+        "tiles_sent": 0.3347800925925926,
+        "clear_pixels_kept": 0.7303669089203575,
+        "sent_pixels_that_are_clear": 0.5799431611250881
+      },
+      {
+        "threshold": 0.55,
+        "tiles_sent": 0.30266203703703703,
+        "clear_pixels_kept": 0.6908336775659313,
+        "sent_pixels_that_are_clear": 0.6070409516394941
+      },
+      {
+        "threshold": 0.6,
+        "tiles_sent": 0.2651909722222222,
+        "clear_pixels_kept": 0.6438287163136132,
+        "sent_pixels_that_are_clear": 0.6458303405966968
+      },
+      {
+        "threshold": 0.65,
+        "tiles_sent": 0.23278356481481483,
+        "clear_pixels_kept": 0.586867633960267,
+        "sent_pixels_that_are_clear": 0.6708279255412352
+      },
+      {
+        "threshold": 0.7,
+        "tiles_sent": 0.19907407407407407,
+        "clear_pixels_kept": 0.5284380499653616,
+        "sent_pixels_that_are_clear": 0.7064635789447192
+      },
+      {
+        "threshold": 0.75,
+        "tiles_sent": 0.1675347222222222,
+        "clear_pixels_kept": 0.4658330321298101,
+        "sent_pixels_that_are_clear": 0.7403878211539744
+      },
+      {
+        "threshold": 0.8,
+        "tiles_sent": 0.13020833333333334,
+        "clear_pixels_kept": 0.37331729424572185,
+        "sent_pixels_that_are_clear": 0.7635866568203165
+      },
+      {
+        "threshold": 0.85,
+        "tiles_sent": 0.09693287037037036,
+        "clear_pixels_kept": 0.277912691855887,
+        "sent_pixels_that_are_clear": 0.763504260653666
+      },
+      {
+        "threshold": 0.9,
+        "tiles_sent": 0.057291666666666664,
+        "clear_pixels_kept": 0.15813843851790654,
+        "sent_pixels_that_are_clear": 0.7346949612395837
+      },
+      {
+        "threshold": 0.95,
+        "tiles_sent": 0.02141203703703704,
+        "clear_pixels_kept": 0.05646194508629481,
+        "sent_pixels_that_are_clear": 0.6999688271507182
+      },
+      {
+        "threshold": 1.0,
+        "tiles_sent": 0.0,
+        "clear_pixels_kept": 0.0,
+        "sent_pixels_that_are_clear": 0.0
+      }
+    ]
+  }
+}
