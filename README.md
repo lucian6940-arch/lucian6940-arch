@@ -21,6 +21,9 @@ MATLAB centroid-tracking method for measuring the micrometre-scale return-to-ori
 **[SURREPTOR planetary rover](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/cad/surreptor)**
 CAD of the chassis, wheels, tyre locks and top assembly for an autonomous rover using time-of-flight sensors for navigation.
 
+**[Ultrasound rover mapping simulation](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/rover_mapping_simulation)**
+C++/Qt 6 simulator and live dashboard that build 2D and 3D maps from simulated ultrasonic, IMU and wheel-odometry data sent over UDP.
+
 **[Magnetic levitation control in Simulink](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/simulink%20models)**
 Closed-loop model and PID tuning for stabilising a 50 kg magnetic levitation platform, with a report on overshoot and damping.
 
