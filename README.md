@@ -29,7 +29,7 @@ Closed-loop model and PID tuning for stabilising a 50 kg magnetic levitation pla
 **[EMD and CEEMDAN noise separation](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/signal_and_data_analysis)**
 MATLAB study of signal-decomposition methods for separating non-stationary noise from acoustic tracking data, with preliminary calculations from my internship at Phinorm.
 
-**[Acoustic detector housing](RADAR_FOLDER_URL)**
+**[Acoustic detector housing](https://github.com/lucian6940-arch/lucian6940-arch/tree/main/cad/RADAR_DETECT%20and%20Defend%20hackthon)**
 CAD of a field enclosure for an acoustic target-detection array.
 
 **Fault-tolerant multi-node sensing network**
